@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Compile all Python scripts
+        run: python -m compileall -q free-lunch-weibo-audit free-lunch-weibo-audit-fast
+      - name: Run repository and CLI smoke tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate marketplace manifest
+        run: python -c "import json,pathlib; m=json.loads(pathlib.Path('.claude-plugin/marketplace.json').read_text(encoding='utf-8')); skills=m['plugins'][0]['skills']; assert len(skills)==2; print('marketplace OK:', len(skills), 'skills')"

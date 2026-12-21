@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费午餐学校微博公示核查 · Agent Skill</title>
+<meta name="description" content="免费午餐基金学校微博公示核查技能包：四个核查维度、16 类问题 A/B/C 处置、证据拼图与分册报告。">
+<style>
+:root{
+  --bg:#f8f9fb; --bg-2:#ffffff; --panel:#ffffff; --panel-soft:#f8f9fa;
+  --text:#202124; --muted:#5f6368; --line:#dadce0; --line-soft:rgba(60,64,67,.12);
+  --accent:#188038; --accent-hover:#137333; --accent-tint:#e6f4ea;
+  --blue:#1a73e8; --blue-tint:#e8f0fe; --red:#c5221f; --red-tint:#fce8e6;
+  --yellow:#b06000; --yellow-tint:#fef7e0;
+  --code-bg:#f1f3f4; --shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.12);
+  --card-shadow:0 1px 2px rgba(60,64,67,.06),0 8px 22px rgba(60,64,67,.04);
+}
+html[data-theme="dark"]{
+  --bg:#202124; --bg-2:#292a2d; --panel:#292a2d; --panel-soft:#303134;
+  --text:#e8eaed; --muted:#9aa0a6; --line:#3c4043; --line-soft:#3c4043;
+  --accent:#81c995; --accent-hover:#a8dab5; --accent-tint:#1e3a2b;
+  --blue:#8ab4f8; --blue-tint:#1e3048; --red:#f28b82; --red-tint:#442321;
+  --yellow:#fdd663; --yellow-tint:#443a1d;
+  --code-bg:#303134; --shadow:0 1px 2px rgba(0,0,0,.35);
+  --card-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); background:var(--bg); min-height:100vh; line-height:1.68;
+  font-family:"Noto Sans SC","Google Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1120px,92vw); margin:0 auto}
+header{
+  position:sticky; top:0; z-index:10; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  background:var(--bg); background:color-mix(in srgb,var(--bg) 88%,transparent); border-bottom:1px solid var(--line);
+}
+.nav{display:flex; align-items:center; gap:24px; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:-.01em; color:var(--text)}
+.brand:hover{text-decoration:none}
+.mark{width:24px; height:22px; position:relative; display:inline-block; flex-shrink:0}
+.mark i{position:absolute; width:8px; height:8px; border-radius:50%; display:block}
+.mark i:nth-child(1){background:#4285f4; left:0; top:0}
+.mark i:nth-child(2){background:#ea4335; right:0; top:0}
+.mark i:nth-child(3){background:#fbbc04; left:0; bottom:0}
+.mark i:nth-child(4){background:#34a853; right:0; bottom:0}
+.brand small{font-weight:400; color:var(--muted); font-size:13px; margin-left:4px}
+.nav .links{display:flex; gap:22px; margin-left:auto; flex-wrap:wrap}
+.nav .links a{color:var(--muted); font-size:14px; font-weight:500}
+.nav .links a:hover{color:var(--text); text-decoration:none}
+.theme-btn{
+  border:1px solid var(--line); background:transparent; color:var(--text); border-radius:999px;
+  padding:6px 14px; cursor:pointer; font-size:13px; font-weight:500; font-family:inherit; white-space:nowrap;
+}
+.theme-btn:hover{background:var(--panel-soft)}
+main{padding:50px 0 64px}
+.hero{display:grid; grid-template-columns:1.02fr .98fr; gap:42px; align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--accent-tint); color:var(--accent); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600; letter-spacing:.02em}
+h1{font-size:clamp(34px,5vw,52px); line-height:1.15; margin:18px 0 12px; letter-spacing:-.025em; font-weight:800}
+h1 small{display:block; font-size:clamp(16px,2vw,21px); font-weight:400; color:var(--muted); letter-spacing:-.005em; margin-top:10px}
+.lead{color:var(--muted); font-size:16.5px; max-width:60ch; margin:12px 0 26px}
+.cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:999px; font-weight:500; font-size:14px; border:1px solid var(--line); color:var(--blue); background:transparent; font-family:inherit}
+.btn.primary{background:var(--accent); color:#fff; border-color:transparent}
+.btn:hover{text-decoration:none; background:var(--panel-soft)}
+.btn.primary:hover{background:var(--accent-hover)}
+html[data-theme="dark"] .btn.primary{color:#202124}
+.hero-card{border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--panel); box-shadow:var(--shadow); padding:8px}
+.hero-card img{display:block; width:100%; height:auto; border-radius:17px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:34px 0 0}
+.stat{border:1px solid var(--line); border-radius:16px; padding:16px 18px; background:var(--panel)}
+.stat b{display:block; font-size:24px; font-weight:700; letter-spacing:-.02em}
+.stat span{font-size:12.5px; color:var(--muted)}
+section{padding-top:64px}
+.sec-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px}
+h2{font-size:clamp(24px,3vw,31px); margin:0; letter-spacing:-.015em; font-weight:700}
+.sec-head p{color:var(--muted); margin:4px 0 0; font-size:14.5px}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.card{border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:22px; box-shadow:var(--card-shadow)}
+.card h3{margin:0 0 8px; font-size:16px; font-weight:700; letter-spacing:-.01em}
+.card p{margin:0; color:var(--muted); font-size:14.5px}
+.card ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px}
+.card li{margin:4px 0}
+.card .icon{width:42px; height:42px; border-radius:13px; display:grid; place-items:center; margin-bottom:14px}
+.card .icon svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.icon.blue{background:var(--blue-tint); color:var(--blue)}
+.icon.red{background:var(--red-tint); color:var(--red)}
+.icon.yellow{background:var(--yellow-tint); color:var(--yellow)}
+.icon.green{background:var(--accent-tint); color:var(--accent)}
+.kicker{font-family:"Cascadia Mono",Consolas,monospace; font-size:11px; font-weight:600; letter-spacing:.9px; color:var(--muted); margin-bottom:6px}
+.skill-title{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px}
+.skill-title h3{margin:0; font-family:"Cascadia Mono",Consolas,monospace; font-size:17px; letter-spacing:-.3px}
+.pill{display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600}
+.pill.green{background:var(--accent-tint); color:var(--accent)}
+.pill.blue{background:var(--blue-tint); color:var(--blue)}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.tag{font-size:11.5px; color:var(--muted); background:var(--panel-soft); border:1px solid var(--line-soft); border-radius:999px; padding:3px 9px}
+.step-num{display:inline-flex; align-items:center; justify-content:center; width:30px; height:24px; border-radius:999px; font-family:"Cascadia Mono",Consolas,monospace; font-size:12px; font-weight:700; margin-bottom:12px}
+.step-num.blue{background:var(--blue-tint); color:var(--blue)}
+.step-num.red{background:var(--red-tint); color:var(--red)}
+.step-num.yellow{background:var(--yellow-tint); color:var(--yellow)}
+.step-num.green{background:var(--accent-tint); color:var(--accent)}
+.panel{border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:24px; box-shadow:var(--card-shadow)}
+figure{margin:0; background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--card-shadow)}
+figure img{width:100%; display:block}
+figcaption{padding:12px 16px; color:var(--muted); font-size:13px; border-top:1px solid var(--line-soft)}
+figcaption code{font-family:"Cascadia Mono",Consolas,monospace; font-size:12px; background:var(--code-bg); border-radius:5px; padding:1px 5px}
+pre{margin:10px 0 0; padding:14px 15px; border-radius:12px; border:1px solid var(--line); background:var(--code-bg); overflow:auto; font:12.5px/1.65 "Cascadia Mono",Consolas,"SFMono-Regular",monospace; color:var(--text); white-space:pre-wrap; word-break:break-word}
+code.inline{font-family:"Cascadia Mono",Consolas,monospace; font-size:.9em; background:var(--code-bg); border-radius:5px; padding:1px 5px}
+footer{margin-top:64px; border-top:1px solid var(--line); padding:24px 0 36px; color:var(--muted); font-size:13px}
+.footer-row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.footer-note{max-width:760px}
+@media (max-width:940px){
+  .hero{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .nav .links{display:none}
+  .grid,.grid-4,.grid-2{grid-template-columns:1fr}
+  main{padding-top:32px}
+  .card{padding:18px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark"><i></i><i></i><i></i><i></i></span> Free Lunch Weibo Audit<small>免费午餐学校微博公示核查</small></a>
+    <nav class="links" aria-label="主导航">
+      <a href="#skills">两个技能</a>
+      <a href="#workflow">核查流程</a>
+      <a href="#capabilities">核心能力</a>
+      <a href="#demo">证据示例</a>
+      <a href="#start">快速开始</a>
+      <a href="https://github.com/zhoumengyang17/free-lunch-weibo-audit" rel="noopener">GitHub ↗</a>
+    </nav>
+    <button class="theme-btn" type="button" id="themeToggle" aria-label="切换深浅色主题">☾ 深色</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">AGENT SKILLS · STANDARD + FAST</span>
+      <h1>学校微博公示核查<small>免费午餐基金 · 标准版与提速版技能包</small></h1>
+      <p class="lead">面向志愿者与稽核人员：核查学校微博「开餐（出库）」「入库（采购）」公示是否合规，覆盖发布及时性、图文一致、计算准确性与照片重复，按 16 类问题给出 A / B / C 处置建议。</p>
+      <div class="cta">
+        <a class="btn primary" href="#start">查看快速开始</a>
+        <a class="btn" href="https://github.com/zhoumengyang17/free-lunch-weibo-audit" rel="noopener">GitHub 仓库 ↗</a>
+        <a class="btn" href="#workflow">核查流程</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/workflow-overview.png" alt="免费午餐学校微博公示核查工作流：全量采集、四维核查、先算后读、证据与报告" width="1600" height="900">
+    </div>
+  </div>
+
+  <div class="stats" aria-label="项目数据">
+    <div class="stat"><b>4</b><span>核查维度：及时性 · 图文 · 计算 · 重复</span></div>
+    <div class="stat"><b>16</b><span>类常见问题 · A / B / C 三档处置</span></div>
+    <div class="stat"><b>A/B/C</b><span>评论提醒 · 直接上报 · 特殊处理</span></div>
+    <div class="stat"><b>2</b><span>标准版 + 提速版 · 同一套核查口径</span></div>
+  </div>
+
+  <section id="skills">
+    <div class="sec-head">
+      <div>
+        <h2>两个技能，同一套标准</h2>
+        <p>核查口径、铁律与共享脚本完全一致，按场景选用标准版或提速版。</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="kicker">STANDARD EDITION</div>
+        <div class="skill-title"><h3>free-lunch-weibo-audit</h3><span class="pill green">标准版</span></div>
+        <p>日常单校核查：全量采集 → 逐张读图 → 先算后读 → 出报告与证据拼图。</p>
+        <ul>
+          <li>适合单所学校、单个自然周的细致核查</li>
+          <li>逐条看全窗口微博与全部图片，不抽页、不过滤</li>
+          <li>结论与证据拼图同批交付，历史报告不覆盖</li>
+        </ul>
+        <div class="tags"><span class="tag">单校细查</span><span class="tag">全量读图</span><span class="tag">证据拼图</span></div>
+      </article>
+      <article class="card">
+        <div class="kicker">FAST EDITION</div>
+        <div class="skill-title"><h3>free-lunch-weibo-audit-fast</h3><span class="pill blue">提速版</span></div>
+        <p>批量多校巡检：一次采全 → 脚本批量下载查重 → Decimal 复算 → 模板化出报告。</p>
+        <ul>
+          <li>适合多所学校集中巡检、追求效率的场景</li>
+          <li>流水线批量处理，核查标准与标准版保持一致</li>
+          <li>标准版保留不动，可按需单独安装任意一个</li>
+        </ul>
+        <div class="tags"><span class="tag">批量巡检</span><span class="tag">下载查重</span><span class="tag">模板报告</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="sec-head">
+      <div>
+        <h2>核查流程</h2>
+        <p>从全量采集到证据交付，四步走完一个核查闭环。</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <article class="card">
+        <span class="step-num blue">01</span>
+        <h3>全量采集</h3>
+        <p>窗口内逐条翻完，不只抓第一页；纯文字、视频、转发、更正全收，不按卡片类型过滤。</p>
+      </article>
+      <article class="card">
+        <span class="step-num red">02</span>
+        <h3>四维核查</h3>
+        <p>发布及时性、图文一致、计算准确性、照片重复；每条结论对应全窗口微博。</p>
+      </article>
+      <article class="card">
+        <span class="step-num yellow">03</span>
+        <h3>先算后读</h3>
+        <p>先算术复算，再逐张读图；五方印证、三级放大、方言同物异名对照，不编造不猜测。</p>
+      </article>
+      <article class="card">
+        <span class="step-num green">04</span>
+        <h3>证据与报告</h3>
+        <p>版式 A 单点拼图、版式 C 同屏对照；多校分册、一校一表，旧报告不覆盖、新报告按日期另存。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="sec-head">
+      <div>
+        <h2>核心能力</h2>
+        <p>规则、读图与交付都有明确的硬约束，减少误报与漏报。</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <article class="card">
+        <div class="icon blue"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>四个核查维度</h3>
+        <p>发布及时性、图文一致、计算是否正确、照片是否重复；结论基于全窗口逐条微博与全部图片。</p>
+      </article>
+      <article class="card">
+        <div class="icon red"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.5"/></svg></div>
+        <h3>A / B / C 处置</h3>
+        <p>覆盖 16 类常见问题：评论提醒、直接上报、特殊处理，并列出七类容易误报的情形。</p>
+      </article>
+      <article class="card">
+        <div class="icon yellow"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 15l2.7-2.7 2 2L15 11l1 1"/><circle cx="8" cy="9" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <h3>证据拼图</h3>
+        <p>版式 A 单点证据拼图与版式 C 同屏对照，脚本自动放大红框区域，结论与拼图同批交付。</p>
+      </article>
+      <article class="card">
+        <div class="icon green"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/><path d="M10 13h5M10 17h5"/></svg></div>
+        <h3>报告形态</h3>
+        <p>多校按学校分册，一校一表；历史报告保留不覆盖，新结论按日期另存。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="sec-head">
+      <div>
+        <h2>证据拼图输出示例（合成数据）</h2>
+        <p>由合成示例配置生成，仅用于演示版式与配置格式。</p>
+      </div>
+    </div>
+    <figure>
+      <img src="assets/evidence-sheet-demo.png" alt="证据拼图示例输出：合成采购票据与红框放大金额" width="1600" height="1009">
+      <figcaption>由 <code>examples/evidence_sheet_demo.json</code> 生成，仅使用合成示例数据演示版式与配置；实际核查不包含真实学校或个人数据。</figcaption>
+    </figure>
+  </section>
+
+  <section id="start">
+    <div class="sec-head">
+      <div>
+        <h2>快速开始</h2>
+        <p>Claude Code 插件市场安装，或复制技能目录到任意兼容客户端的技能目录。</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <strong>1. 安装技能</strong>
+        <pre>/plugin marketplace add zhoumengyang17/free-lunch-weibo-audit
+/plugin install free-lunch-weibo-audit@free-lunch-weibo-audit</pre>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">也可将 <code class="inline">free-lunch-weibo-audit/</code> 或 <code class="inline">free-lunch-weibo-audit-fast/</code> 复制到技能目录。</p>
+      </div>
+      <div class="panel">
+        <strong>2. 安装依赖</strong>
+        <pre>python -m pip install -r requirements.txt</pre>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">证据拼图仅需 Pillow；兜底采集与扫码登录另需 Playwright 与 Edge，且需已登录 <code class="inline">m.weibo.cn</code>。</p>
+      </div>
+      <div class="panel">
+        <strong>3. 开始核查</strong>
+        <pre>python free-lunch-weibo-audit/scripts/evidence_sheet.py \
+  examples/evidence_sheet_demo.json</pre>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">按自然周（周一至周日）指定窗口，逐条采集并查看全部微博与图片，再生成报告与证据拼图。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-note">依据《免费午餐学校微博常见问题处理办法》（2023-02-07）。本技能只做核查、提醒与留痕，不编造、不补发、不修改学校公示内容；对外发送的评论与反馈表仅生成草稿，由人工确认后发送。代码以 MIT 许可发布。</div>
+    <span><a href="https://github.com/zhoumengyang17/free-lunch-weibo-audit">GitHub</a> · <a href="https://github.com/zhoumengyang17/free-lunch-weibo-audit/blob/main/README.zh-CN.md">中文说明</a> · <a href="https://github.com/zhoumengyang17/free-lunch-weibo-audit/blob/main/LICENSE">LICENSE</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle');
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.textContent = t==='light' ? '☾ 深色' : '☀ 浅色';
+  }
+  var saved='light';
+  try{ saved=localStorage.getItem('flwa-theme') || 'light'; }catch(e){}
+  apply(saved);
+  btn.addEventListener('click',function(){
+    var next = root.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+    apply(next);
+    try{ localStorage.setItem('flwa-theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "free-lunch-weibo-audit",
+  "description": "Agent Skills for auditing school Weibo publicity posts of the Free Lunch program (standard + fast editions)",
+  "owner": {
+    "name": "zhoumengyang17"
+  },
+  "metadata": {
+    "description": "Audit school Weibo publicity posts for the Free Lunch program: four audit dimensions, 16 issue types with A/B/C handling, evidence sheets and reports"
+  },
+  "plugins": [
+    {
+      "name": "free-lunch-weibo-audit",
+      "description": "Free Lunch school Weibo audit skills: free-lunch-weibo-audit (standard edition) and free-lunch-weibo-audit-fast (fast edition)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./free-lunch-weibo-audit",
+        "./free-lunch-weibo-audit-fast"
+      ]
+    }
+  ]
+}

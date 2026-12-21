@@ -1,0 +1,31 @@
+{
+  "title": "证据拼图示例（合成数据）",
+  "subtitle": "版式 A · 单点证据：采购明细与合计金额",
+  "out": "../docs/assets/evidence-sheet-demo.png",
+  "items": [
+    {
+      "image": "demo-receipt.png",
+      "label": "示例票据",
+      "meta": "合成演示数据",
+      "crop": [
+        0.42,
+        0.47,
+        0.97,
+        0.61
+      ],
+      "caption": "红框：合计金额与分项列示例",
+      "zoom_factor": 2.6
+    }
+  ],
+  "summary": {
+    "big": "¥800",
+    "lines": [
+      "合成演示：260 + 420 + 120 = 800",
+      "本图不包含真实学校或个人数据"
+    ],
+    "action": [
+      "实际核查请以原始微博图片为准"
+    ],
+    "note": "示例配置：examples/evidence_sheet_demo.json"
+  }
+}

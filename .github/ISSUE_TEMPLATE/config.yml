@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全与隐私问题私下报告 / Private security or privacy report
+    url: https://github.com/zhoumengyang17/free-lunch-weibo-audit/security/advisories/new
+    about: 请勿公开提交真实凭证、cookies 或未脱敏的学校/学生信息。
+  - name: 免费午餐基金官方渠道
+    url: https://www.zhijiaoyuan.org/
+    about: 涉及项目资助、学校合作或投诉举报，请通过免费午餐基金官方渠道联系。

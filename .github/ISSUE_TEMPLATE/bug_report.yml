@@ -1,0 +1,45 @@
+name: Bug Report / 问题反馈
+description: Report a rule, script or documentation bug (use synthetic data only)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传真实学生/学校隐私照片、票据、账号或 cookies；请使用合成数据或脱敏截图。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及部分
+      options:
+        - 标准版 free-lunch-weibo-audit
+        - 提速版 free-lunch-weibo-audit-fast
+        - 共享脚本（evidence_sheet / pair_compare / weibo_*）
+        - 文档 / references / 安装说明
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: 所在提交 / 代码位置
+      placeholder: "例如 main 最新提交（可附 commit 短哈希或脚本文件名）"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？期望是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤或最小配置
+      description: 脚本问题请贴出脱敏后的命令、配置与完整报错
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: "操作系统 / Python 版本 / Pillow 或 Playwright 版本"

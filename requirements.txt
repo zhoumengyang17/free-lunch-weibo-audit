@@ -1,0 +1,10 @@
+# Python dependencies for the free-lunch-weibo-audit / free-lunch-weibo-audit-fast scripts
+# (Python 3.9+)
+#
+# Pillow        — evidence sheets, pair comparisons, the fast audit pipeline (crop/zoom/contact sheets)
+# playwright    — only for the fallback collector (weibo_grab.py / weibo_login.py), which drives the
+#                 locally installed Microsoft Edge; not needed when the browser session works
+#
+# Install: python -m pip install -r requirements.txt
+Pillow>=10.0
+playwright>=1.40
